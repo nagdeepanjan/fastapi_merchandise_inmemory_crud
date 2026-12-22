@@ -29,3 +29,25 @@ def add_product(product: Product):
         return {"message": "Product already exists!"}
     products.append(product)
     return product
+
+@app.put("/products/{id}")
+def update_product(id: int, altered_product: Product):
+    for p in products:
+        if p.id == id:
+            p.name = altered_product.name
+            p.price = altered_product.price
+            p.quantity = altered_product.quantity
+            p.description = altered_product.description
+            return altered_product
+    return {"message": "Product not found"}
+
+@app.delete("/products/{id}")
+def delete_product(id: int):
+    for p in products:
+        if p.id == id:
+            products.remove(p)
+            return {"message": "Product deleted!"}
+    return {"message": "Product not found"}
+
+
+
