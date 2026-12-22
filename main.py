@@ -15,3 +15,17 @@ def read_root():
 @app.get("/products")
 def get_all_products():
     return products
+
+@app.get("/products/{id}")
+def get_product(id: int):
+    for product in products:
+        if product.id == id:
+            return product
+    return {"message": "Product not found"}
+
+@app.post("/products")
+def add_product(product: Product):
+    if any(product.id == p.id for p in products):
+        return {"message": "Product already exists!"}
+    products.append(product)
+    return product

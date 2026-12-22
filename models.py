@@ -1,6 +1,5 @@
 from pydantic import BaseModel
 
-
 class Product(BaseModel):
     # When using Pydantic, constructor is no longer needed.
     # def __init__(self, id: int,  name: str, quantity: int, description: str, price: float):
